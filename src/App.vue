@@ -47,7 +47,7 @@ function clearDone() {
 
     <form class="add" @submit.prevent="addTodo">
       <input v-model="newText" placeholder="要做什麼?" autofocus />
-      <button type="submit">新增</button>
+      <button type="submit">新增+</button>
     </form>
 
     <nav class="filters">
