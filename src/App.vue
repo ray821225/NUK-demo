@@ -43,7 +43,7 @@ function clearDone() {
 
 <template>
   <main class="app">
-    <h1>待辦清單</h1>
+    <h1>待辦清單測試</h1>
 
     <form class="add" @submit.prevent="addTodo">
       <input v-model="newText" placeholder="要做什麼?" autofocus />
