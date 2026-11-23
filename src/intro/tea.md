@@ -1,5 +1,5 @@
 name:tea
 hobby:tea
-intro:我喜歡喝茶
+intro:我喜歡tea
 age:20
 test:xxxxxx
