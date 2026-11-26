@@ -1,19 +1,43 @@
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
   font-family: system-ui, "Microsoft JhengHei", sans-serif;
   background: #f3f4f6;
   color: #1f2937;
 }
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 600px;
+  margin: 32px auto 0;
+}
+.nav a {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #6b7280;
+  text-decoration: none;
+}
+/* vue-router 自動替目前頁面的連結加上這個 class */
+.nav a.router-link-exact-active {
+  background: #42b883;
+  color: #fff;
+}
 .app {
   max-width: 480px;
-  margin: 48px auto;
+  margin: 16px auto 48px;
   padding: 24px;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
-h1 { margin: 0 0 16px; font-size: 24px; }
+h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
 button {
   cursor: pointer;
   border: 1px solid #d1d5db;
@@ -22,8 +46,14 @@ button {
   padding: 6px 12px;
   font-size: 14px;
 }
-button:disabled { opacity: 0.5; cursor: default; }
-.add { display: flex; gap: 8px; }
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.add {
+  display: flex;
+  gap: 8px;
+}
 .add input {
   flex: 1;
   padding: 8px 10px;
@@ -31,10 +61,16 @@ button:disabled { opacity: 0.5; cursor: default; }
   border-radius: 6px;
   font-size: 15px;
 }
-.add button { background: #42b883; border-color: #42b883; color: #fff; }
-.filters { display: flex; gap: 6px; margin: 16px 0 8px; }
-.filters .active { background: #35495e; border-color: #35495e; color: #fff; }
-.list { list-style: none; margin: 0; padding: 0; }
+.add button {
+  background: #42b883;
+  border-color: #42b883;
+  color: #fff;
+}
+.list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
 .list li {
   display: flex;
   align-items: center;
@@ -42,14 +78,36 @@ button:disabled { opacity: 0.5; cursor: default; }
   padding: 10px 4px;
   border-bottom: 1px solid #f0f0f0;
 }
-.list label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
-.list li.done span { text-decoration: line-through; color: #9ca3af; }
-.list .empty { justify-content: center; color: #9ca3af; border: none; }
-.del { border: none; color: #ef4444; padding: 2px 8px; }
-footer {
+.list label {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  flex: 1;
+}
+.list li.done span {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+.list .empty {
+  justify-content: center;
+  color: #9ca3af;
+  border: none;
+}
+.del {
+  border: none;
+  color: #ef4444;
+  padding: 2px 8px;
+}
+.form-demo > div {
+  margin-bottom: 20px;
+}
+.form-demo p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+footer {
   margin-top: 16px;
   font-size: 14px;
   color: #6b7280;
