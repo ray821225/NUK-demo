@@ -13,15 +13,15 @@
 
 ## 實作題
 
-每一題都有「題目」與「參考答案」兩個版本。題目版在選單第二列，可以直接執行，學員依檔案裡的 `TODO` 補完；參考答案只放在 `src/answers/`，不掛路由，寫完後直接打開檔案對照程式碼。
+每一題都有「題目」與「參考答案」兩個版本，都在選單第二列：「實作」是題目，可以直接執行，學員依檔案裡的 `TODO` 補完；「範例」是參考答案，寫完後切過去比對畫面與操作，再打開 `src/answers/` 對照程式碼。
 
-| 題目 | 題目（網址 `/practice/N`） | 參考答案（只看程式碼） | 對應投影片 |
+| 題目 | 題目（選單「實作」，網址 `/practice/N`） | 參考答案（選單「範例」，網址 `/answers/N`） | 對應投影片 |
 |------|------|------|------|
 | 1 學分小計 | `src/practice/demo1/CreditsCountPage.vue` | `src/answers/demo1/CreditsCountPage.vue` | 單元 1「實作 1」 |
 | 2 課程卡片 | `src/practice/demo2/`：`CourseCardPage.vue`（父）、`MiniCourseCard.vue`（子） | `src/answers/demo2/` 同名兩個檔案 | 單元 2「實作 2」：props ＋ emit、BEM class |
 | 3 搜尋列 | `src/practice/demo3/`：`SearchBarPage.vue`（父）、`MiniSearchBar.vue`（子） | `src/answers/demo3/` 同名兩個檔案 | 單元 2「實作 3」：兩個具名 v-model；關鍵字按查詢才篩選，系所選了立刻篩選 |
 
-實作 2、3 的 `TODO` 依建議的撰寫順序編號，會在父、子兩個檔案間交替出現。
+實作 2、3 的 `TODO` 依建議的撰寫順序編號：一次做完一個看得到的功能（例如實作 2 依序是「列出卡片 → 按鈕加入／移出 → 標示已選」），需要時才回頭替子元件補 props 或事件，所以同一個 TODO 可能分散在父、子兩個檔案，也會有後面的 TODO 回到前面改過的地方。
 
 ## 啟動
 
@@ -51,7 +51,7 @@ src/
 │  ├─ demo1/                  實作 1：CreditsCountPage.vue
 │  ├─ demo2/                  實作 2：CourseCardPage.vue（父）、MiniCourseCard.vue（子）
 │  └─ demo3/                  實作 3：SearchBarPage.vue（父）、MiniSearchBar.vue（子）
-├─ answers/                   實作題「參考答案」，檔名與 practice/ 一一對應；不掛路由，只供對照程式碼
+├─ answers/                   實作題「參考答案」（選單上叫「範例」），檔名與 practice/ 一一對應
 │  ├─ demo1/
 │  ├─ demo2/
 │  └─ demo3/

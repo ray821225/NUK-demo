@@ -3,10 +3,11 @@ import { ref } from "vue";
 import MiniCourseCard from "./MiniCourseCard.vue";
 import type { MiniCourse } from "../../types";
 
-const courses = ref<MiniCourse[]>([
+// 課程資料不會變，用一般陣列就好；會變的 planSns 才需要 ref
+const courses: MiniCourse[] = [
   { sn: 1, name: "程式設計", teacher: "王老師", credit: 3 },
   { sn: 2, name: "微積分", teacher: "李老師", credit: 3 },
-]);
+];
 const planSns = ref<number[]>([]); // 已加入課表的課號：資料只放在頁面
 
 // 卡片 emit('toggle', sn) 後由頁面決定：在課表裡就移除，不在就加入

@@ -21,7 +21,10 @@ body {
   color: #6b7280;
   text-decoration: none;
 }
+/* 四欄：標籤 ＋ 3 個連結，「實作」「範例」各自一列，連結上下對齊 */
 .nav--practice {
+  display: grid;
+  grid-template-columns: 9em repeat(3, max-content);
   align-items: center;
   margin-top: 8px;
 }
