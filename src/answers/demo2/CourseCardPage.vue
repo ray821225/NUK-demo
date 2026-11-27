@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import MiniCourseCard from "../components/MiniCourseCard.vue";
-import type { MiniCourse } from "../types";
+import MiniCourseCard from "./MiniCourseCard.vue";
+import type { MiniCourse } from "../../types";
 
 const courses = ref<MiniCourse[]>([
   { sn: 1, name: "程式設計", teacher: "王老師", credit: 3 },
@@ -29,6 +29,8 @@ function toggle(sn: number) {
         @toggle="toggle"
       />
     </div>
-    <footer>已加入課表：{{ planSns.length ? planSns.join("、") : "無" }}</footer>
+    <footer>
+      已加入課表：{{ planSns.length ? planSns.join("、") : "無" }}
+    </footer>
   </main>
 </template>

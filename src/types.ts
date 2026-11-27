@@ -13,8 +13,7 @@ export interface MiniCourse {
   credit: number
 }
 
-/** 實作 3：一個查詢條件標籤。SearchBarPage.vue 與 MiniSearchBar.vue 共用。 */
-export interface Chip {
-  key: string
-  text: string
+/** 實作 3：可查詢的課程，比 MiniCourse 多了開課系所。 */
+export interface SearchCourse extends MiniCourse {
+  dept: string
 }

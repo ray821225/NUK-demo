@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MiniCourse } from "../types";
+import type { MiniCourse } from "../../types";
 
 // 卡片只負責顯示與通知：收 props、發事件，不自己改資料
 defineProps<{ course: MiniCourse; inPlan: boolean }>();

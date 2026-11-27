@@ -7,12 +7,21 @@
 | `/` | 待辦清單（元件版） | `src/examples/TodoPage.vue`（父）、`src/components/TodoForm.vue`、`src/components/TodoItem.vue`（子） | 單元 2「完整範例：拆成元件」三頁 |
 | `/single` | 待辦清單（單檔版） | `src/examples/TodoSingleFile.vue` | 單元 1「完整範例：待辦清單」兩頁（逐行相同） |
 | `/model` | v-model 表單 | `src/examples/ModelPage.vue` | 單元 1「表單：v-model 雙向綁定」 |
-| `/credit` | 學分統計 | `src/examples/CreditsCountPage.vue` | |
 | `/lifecycle` | 生命週期 | `src/examples/LifecyclePage.vue` | 單元 2「生命週期」：開 F12 Console，按「改文字」再切到別頁，看 setup → onMounted →（onUpdated）→ onBeforeUnmount → onUnmounted 的順序，以及各階段拿不拿得到 DOM |
-| `/practice-2` | 實作 2 課程卡片 | `src/examples/CourseCardPage.vue`（父）、`src/components/MiniCourseCard.vue`（子） | 單元 2「實作 2」參考答案 |
-| `/practice-3` | 實作 3 搜尋列 | `src/examples/SearchBarPage.vue`（父）、`src/components/MiniSearchBar.vue`（子） | 單元 2「實作 3」參考答案（查詢結果印在 Console） |
 
 兩個待辦清單的畫面和操作完全相同，差別只在程式怎麼拆。
+
+## 實作題
+
+每一題都有「題目」與「參考答案」兩個版本。題目版在選單第二列，可以直接執行，學員依檔案裡的 `TODO` 補完；參考答案只放在 `src/answers/`，不掛路由，寫完後直接打開檔案對照程式碼。
+
+| 題目 | 題目（網址 `/practice/N`） | 參考答案（只看程式碼） | 對應投影片 |
+|------|------|------|------|
+| 1 學分小計 | `src/practice/demo1/CreditsCountPage.vue` | `src/answers/demo1/CreditsCountPage.vue` | 單元 1「實作 1」 |
+| 2 課程卡片 | `src/practice/demo2/`：`CourseCardPage.vue`（父）、`MiniCourseCard.vue`（子） | `src/answers/demo2/` 同名兩個檔案 | 單元 2「實作 2」：props ＋ emit、BEM class |
+| 3 搜尋列 | `src/practice/demo3/`：`SearchBarPage.vue`（父）、`MiniSearchBar.vue`（子） | `src/answers/demo3/` 同名兩個檔案 | 單元 2「實作 3」：兩個具名 v-model；關鍵字按查詢才篩選，系所選了立刻篩選 |
+
+實作 2、3 的 `TODO` 依建議的撰寫順序編號，會在父、子兩個檔案間交替出現。
 
 ## 啟動
 
@@ -29,20 +38,23 @@ src/
 ├─ main.ts                    建立 Vue app、裝上 router，掛到 index.html 的 #app
 ├─ router.ts                  網址 → 頁面的對照表
 ├─ App.vue                    外框：上方選單（RouterLink）＋ 目前頁面（RouterView）
-├─ types.ts                   共用型別：Todo、MiniCourse（實作 2）、Chip（實作 3）
+├─ types.ts                   共用型別：Todo、MiniCourse（實作 2）、SearchCourse（實作 3）
 ├─ examples/                  每個範例一頁，由 router 切換
 │  ├─ TodoPage.vue            父元件：擁有 todos，負責新增、切換完成、刪除
 │  ├─ TodoSingleFile.vue      單元 1 版本，拆元件前的樣子
 │  ├─ ModelPage.vue           v-model 綁定 input、textarea、select、checkbox
-│  ├─ CreditsCountPage.vue    學分統計
-│  ├─ LifecyclePage.vue       生命週期：各階段用 console.log 印出，onMounted 掛計時器、onBeforeUnmount 拆掉
-│  ├─ CourseCardPage.vue      實作 2 父元件：擁有 planSns，負責加入／移出課表
-│  └─ SearchBarPage.vue       實作 3 父元件：擁有 keyword 與 chips，負責查詢、移除條件
+│  └─ LifecyclePage.vue       生命週期：各階段用 console.log 印出，onMounted 掛計時器、onBeforeUnmount 拆掉
 ├─ components/
 │  ├─ TodoForm.vue            子元件：輸入列（元件上的 v-model）
-│  ├─ TodoItem.vue            子元件：一筆待辦（props ＋ emit）
-│  ├─ MiniCourseCard.vue      實作 2 子元件：課程卡片（props ＋ emit，BEM class）
-│  └─ MiniSearchBar.vue       實作 3 子元件：搜尋列（具名 v-model:keyword ＋ 帶參數的事件）
+│  └─ TodoItem.vue            子元件：一筆待辦（props ＋ emit）
+├─ practice/                  實作題「題目」：可執行的骨架，依 TODO 補完
+│  ├─ demo1/                  實作 1：CreditsCountPage.vue
+│  ├─ demo2/                  實作 2：CourseCardPage.vue（父）、MiniCourseCard.vue（子）
+│  └─ demo3/                  實作 3：SearchBarPage.vue（父）、MiniSearchBar.vue（子）
+├─ answers/                   實作題「參考答案」，檔名與 practice/ 一一對應；不掛路由，只供對照程式碼
+│  ├─ demo1/
+│  ├─ demo2/
+│  └─ demo3/
 ├─ style.css                  全域樣式
 └─ intro/                     Git 練習用（見下方）
 ```
