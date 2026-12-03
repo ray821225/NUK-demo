@@ -2,12 +2,12 @@
 
 前端教育訓練《第二天：Vue.js 與 SCSS 前端基礎》的完整範例：Vue 3 ＋ TypeScript ＋ Vite ＋ Vue Router。每個範例是一頁，`npm run dev` 後用上方的選單切換：
 
-| 網址 | 選單 | 檔案 | 對應投影片 |
-|------|------|------|------|
-| `/` | 待辦清單（元件版） | `src/examples/TodoPage.vue`（父）、`src/components/TodoForm.vue`、`src/components/TodoItem.vue`（子） | 單元 2「完整範例：拆成元件」三頁 |
-| `/single` | 待辦清單（單檔版） | `src/examples/TodoSingleFile.vue` | 單元 1「完整範例：待辦清單」兩頁（逐行相同） |
-| `/model` | v-model 表單 | `src/examples/ModelPage.vue` | 單元 1「表單：v-model 雙向綁定」 |
-| `/lifecycle` | 生命週期 | `src/examples/LifecyclePage.vue` | 單元 2「生命週期」：開 F12 Console，按「改文字」再切到別頁，看 setup → onMounted →（onUpdated）→ onBeforeUnmount → onUnmounted 的順序，以及各階段拿不拿得到 DOM |
+| 網址         | 選單               | 檔案                                                                                                  | 對應投影片                                                                                                                                                      |
+| ------------ | ------------------ | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`          | 待辦清單（元件版） | `src/examples/TodoPage.vue`（父）、`src/components/TodoForm.vue`、`src/components/TodoItem.vue`（子） | 單元 2「完整範例：拆成元件」三頁                                                                                                                                |
+| `/single`    | 待辦清單（單檔版） | `src/examples/TodoSingleFile.vue`                                                                     | 單元 1「完整範例：待辦清單」兩頁（逐行相同）                                                                                                                    |
+| `/model`     | v-model 表單       | `src/examples/ModelPage.vue`                                                                          | 單元 1「表單：v-model 雙向綁定」                                                                                                                                |
+| `/lifecycle` | 生命週期           | `src/examples/LifecyclePage.vue`                                                                      | 單元 2「生命週期」：開 F12 Console，按「改文字」再切到別頁，看 setup → onMounted →（onUpdated）→ onBeforeUnmount → onUnmounted 的順序，以及各階段拿不拿得到 DOM |
 
 兩個待辦清單的畫面和操作完全相同，差別只在程式怎麼拆。
 
@@ -15,11 +15,11 @@
 
 每一題都有「題目」與「參考答案」兩個版本，都在選單第二列：「實作」是題目，可以直接執行，學員依檔案裡的 `TODO` 補完；「範例」是參考答案，寫完後切過去比對畫面與操作，再打開 `src/answers/` 對照程式碼。
 
-| 題目 | 題目（選單「實作」，網址 `/practice/N`） | 參考答案（選單「範例」，網址 `/answers/N`） | 對應投影片 |
-|------|------|------|------|
-| 1 學分小計 | `src/practice/demo1/CreditsCountPage.vue` | `src/answers/demo1/CreditsCountPage.vue` | 單元 1「實作 1」 |
-| 2 課程卡片 | `src/practice/demo2/`：`CourseCardPage.vue`（父）、`MiniCourseCard.vue`（子） | `src/answers/demo2/` 同名兩個檔案 | 單元 2「實作 2」：props ＋ emit、BEM class |
-| 3 搜尋列 | `src/practice/demo3/`：`SearchBarPage.vue`（父）、`MiniSearchBar.vue`（子） | `src/answers/demo3/` 同名兩個檔案 | 單元 2「實作 3」：兩個具名 v-model；關鍵字按查詢才篩選，系所選了立刻篩選 |
+| 題目       | 題目（選單「實作」，網址 `/practice/N`）                                      | 參考答案（選單「範例」，網址 `/answers/N`） | 對應投影片                                                               |
+| ---------- | ----------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------ |
+| 1 學分小計 | `src/practice/demo1/CreditsCountPage.vue`                                     | `src/answers/demo1/CreditsCountPage.vue`    | 單元 1「實作 1」                                                         |
+| 2 課程卡片 | `src/practice/demo2/`：`CourseCardPage.vue`（父）、`MiniCourseCard.vue`（子） | `src/answers/demo2/` 同名兩個檔案           | 單元 2「實作 2」：props ＋ emit、BEM class                               |
+| 3 搜尋列   | `src/practice/demo3/`：`SearchBarPage.vue`（父）、`MiniSearchBar.vue`（子）   | `src/answers/demo3/` 同名兩個檔案           | 單元 2「實作 3」：兩個具名 v-model；關鍵字按查詢才篩選，系所選了立刻篩選 |
 
 實作 2、3 的 `TODO` 依建議的撰寫順序編號：一次做完一個看得到的功能（例如實作 2 依序是「列出卡片 → 按鈕加入／移出 → 標示已選」），需要時才回頭替子元件補 props 或事件，所以同一個 TODO 可能分散在父、子兩個檔案，也會有後面的 TODO 回到前面改過的地方。
 
@@ -63,25 +63,25 @@ src/
 
 單元 1（`TodoSingleFile.vue`）：
 
-| 語法 | 位置 |
-|------|------|
-| `ref`、`computed` | `todos`、`newText`；`remaining` |
-| `{{ }}` | 待辦文字、「還有 N 項未完成」 |
-| `v-model` | 輸入框（文字）、每筆待辦（勾選框） |
-| `@submit.prevent`、`@click` | 新增、刪除 |
-| `v-for` ＋ `:key` | 待辦清單，以 `id` 當 key |
-| `:class` | 已完成的項目加上 `done` 樣式 |
-| `v-if` | 清單是空的時顯示「目前沒有項目」 |
+| 語法                        | 位置                               |
+| --------------------------- | ---------------------------------- |
+| `ref`、`computed`           | `todos`、`newText`；`remaining`    |
+| `{{ }}`                     | 待辦文字、「還有 N 項未完成」      |
+| `v-model`                   | 輸入框（文字）、每筆待辦（勾選框） |
+| `@submit.prevent`、`@click` | 新增、刪除                         |
+| `v-for` ＋ `:key`           | 待辦清單，以 `id` 當 key           |
+| `:class`                    | 已完成的項目加上 `done` 樣式       |
+| `v-if`                      | 清單是空的時顯示「目前沒有項目」   |
 
 單元 2（拆成元件後）：
 
-| 語法 | 位置 |
-|------|------|
-| `defineProps` | `TodoItem` 收 `todo`；`TodoForm` 收 `modelValue` |
-| `defineEmits` | `TodoItem` 發 `toggle`、`remove`；`TodoForm` 發 `update:modelValue`、`add` |
-| 父元件傳 props、接事件 | `TodoPage.vue`：`:todo="t"`、`@toggle="toggleTodo"`、`@remove="removeTodo"` |
-| 元件上的 `v-model` | `TodoPage.vue`：`<TodoForm v-model="newText">` |
-| props 唯讀 | `TodoItem` 不用 `v-model="todo.done"`，改成 `:checked` ＋ `emit('toggle')`，由父元件修改 |
+| 語法                   | 位置                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| `defineProps`          | `TodoItem` 收 `todo`；`TodoForm` 收 `modelValue`                                         |
+| `defineEmits`          | `TodoItem` 發 `toggle`、`remove`；`TodoForm` 發 `update:modelValue`、`add`               |
+| 父元件傳 props、接事件 | `TodoPage.vue`：`:todo="t"`、`@toggle="toggleTodo"`、`@remove="removeTodo"`              |
+| 元件上的 `v-model`     | `TodoPage.vue`：`<TodoForm v-model="newText">`                                           |
+| props 唯讀             | `TodoItem` 不用 `v-model="todo.done"`，改成 `:checked` ＋ `emit('toggle')`，由父元件修改 |
 
 ## 延伸練習
 
